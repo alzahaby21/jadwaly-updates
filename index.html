@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جدولي برو — جدول المدرسة كله في دقايق</title>
+<meta name="description" content="جدولي برو: برنامج جداول الحصص للمدارس الثانوية المصرية. توليد تلقائي بدون تعارض، تحريك الحصص بالسحب، ونظام البكالوريا 2026 جاهز. جرّبه 14 يوم مجاناً.">
+<meta property="og:title" content="جدولي برو — جدول المدرسة كله في دقايق">
+<meta property="og:description" content="توليد جدول الحصص بدون تعارض، وتحكم كامل بالسحب، ونظام البكالوريا 2026 جاهز.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alzahaby21.github.io/jadwaly-updates/">
+<meta property="og:image" content="https://alzahaby21.github.io/jadwaly-updates/img/class.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F2430">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Alexandria:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F2430'/%3E%3Crect x='7' y='8' width='8' height='6' rx='1.5' fill='%23C08A2E'/%3E%3Crect x='17' y='8' width='8' height='6' rx='1.5' fill='%23fff' opacity='.35'/%3E%3Crect x='7' y='17' width='8' height='6' rx='1.5' fill='%23fff' opacity='.35'/%3E%3Crect x='17' y='17' width='8' height='6' rx='1.5' fill='%233FA7B5'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#0F2430; --ink2:#1B3644; --nile:#0F5C6E; --nile2:#3FA7B5;
+  --brass:#C08A2E; --brass2:#E3B867;
+  --paper:#F2F4F3; --card:#FFFFFF; --line:#D9E0E1; --mute:#5C7079;
+  --ok:#2E8F62; --warn:#D39A12; --bad:#C2473B;
+  --r:14px;
+  --kufi:"Alexandria",var(--sans); --sans:"IBM Plex Sans Arabic",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.75;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--brass2);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.num{font-feature-settings:"tnum";font-variant-numeric:tabular-nums}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:50;background:rgba(15,36,48,.92);backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.bar .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--kufi);font-size:22px;font-weight:700;letter-spacing:.2px}
+.mark{width:34px;height:34px;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:6px;border-radius:9px;background:rgba(255,255,255,.08)}
+.mark i{border-radius:2px;background:rgba(255,255,255,.3)}.mark i:nth-child(1){background:var(--brass)}.mark i:nth-child(4){background:var(--nile2)}
+.nav{display:flex;gap:22px;font-size:15px;color:rgba(255,255,255,.75)}
+.nav a:hover{color:#fff}
+.bar .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;font:600 16px var(--sans);border-radius:12px;padding:13px 22px;transition:transform .15s ease,background .15s ease,box-shadow .15s ease}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.gold{background:var(--brass);color:#fff;box-shadow:0 8px 24px -10px rgba(192,138,46,.8)}
+.btn.gold:hover{background:#AD7A22;transform:translateY(-1px)}
+.btn.ghost{color:#fff;background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px #fff}
+.btn.sm{padding:9px 16px;font-size:15px;border-radius:10px}
+
+/* ---------- hero ---------- */
+.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden;padding:72px 0 0}
+.hero:before{content:"";position:absolute;inset:0;background:
+  linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/100% 44px,
+  linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/44px 100%;
+  mask-image:radial-gradient(ellipse 80% 70% at 30% 40%,#000 30%,transparent 75%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1fr 1.08fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--brass2);font-weight:600;letter-spacing:.2px}
+.eyebrow:before{content:"";width:26px;height:2px;background:var(--brass)}
+h1{font-family:var(--kufi);font-weight:700;font-size:clamp(34px,4.3vw,60px);line-height:1.3;margin:18px 0 20px;letter-spacing:-.3px}
+h1 em{font-style:normal;color:var(--brass2)}
+.lead{font-size:19px;color:rgba(255,255,255,.78);max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.pline{margin-top:22px;font-size:16px;color:#fff;line-height:1.8}
+.pline b{color:var(--brass2);font-size:19px}
+.pline a{color:var(--brass2);text-decoration:underline;text-underline-offset:4px}
+.pline span{color:rgba(255,255,255,.65);font-size:15px}
+.meta{margin-top:16px;font-size:14px;color:rgba(255,255,255,.55);display:flex;flex-wrap:wrap;gap:6px 18px}
+.meta span{display:inline-flex;align-items:center;gap:6px}
+.meta span:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--nile2)}
+
+/* the board (signature) */
+.board{background:#F8FAF9;color:var(--ink);border-radius:18px 18px 0 0;padding:18px 18px 22px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);position:relative;transform:translateY(0)}
+.bhead{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:14px}
+.bhead b{font-family:var(--kufi);font-size:17px}
+.dots{display:flex;gap:6px;margin-inline-start:auto}.dots i{width:9px;height:9px;border-radius:50%;background:#D5DCDD}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs span{font-size:12.5px;padding:4px 11px;border-radius:999px;background:#E9EEEE;color:var(--mute)}
+.tabs span.on{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:64px repeat(7,1fr);gap:4px}
+.grid .h{font-size:11.5px;color:var(--mute);text-align:center;padding:2px 0 4px}
+.grid .d{font-size:12.5px;font-weight:600;display:flex;align-items:center;color:var(--ink2)}
+.cell{height:38px;border-radius:7px;background:#EDF1F1;position:relative}
+.chip{position:absolute;inset:0;border-radius:7px;display:flex;flex-direction:column;justify-content:center;padding:0 7px;font-size:11.5px;line-height:1.25;color:#fff;font-weight:600;overflow:hidden;white-space:nowrap}
+.chip small{font-weight:400;opacity:.85;font-size:10px}
+.chip.in{animation:drop .42s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes drop{from{opacity:0;transform:translateY(-8px) scale(.92)}to{opacity:1;transform:none}}
+.status{display:flex;align-items:center;gap:16px;margin-top:14px;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.status b{color:var(--ink);font-size:15px}
+.prog{flex:1;min-width:120px;height:6px;border-radius:9px;background:#E3E9EA;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--nile),var(--nile2));transition:width .2s linear}
+.ok-badge{display:inline-flex;align-items:center;gap:6px;color:var(--ok);font-weight:600;opacity:0;transition:opacity .4s}
+.ok-badge.on{opacity:1}
+.ghostchip{position:absolute;z-index:3;border-radius:7px;pointer-events:none;box-shadow:0 14px 30px -8px rgba(15,36,48,.55);transition:left .9s cubic-bezier(.5,0,.2,1),top .9s cubic-bezier(.5,0,.2,1),transform .25s}
+.cell.target{box-shadow:inset 0 0 0 2px var(--ok);background:#DDF0E6}
+.cursor{position:absolute;z-index:4;width:22px;height:22px;pointer-events:none;transition:left .9s cubic-bezier(.5,0,.2,1),top .9s cubic-bezier(.5,0,.2,1),opacity .3s;opacity:0}
+
+/* ---------- facts strip ---------- */
+.facts{background:var(--card);border-bottom:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.fact{padding:26px 22px;display:flex;gap:14px;align-items:flex-start;border-inline-start:1px solid var(--line)}
+.fact:first-child{border-inline-start:0}
+.fact svg{width:26px;height:26px;color:var(--nile);flex:none;margin-top:3px}
+.fact b{display:block;font-size:16px}
+.fact span{font-size:14px;color:var(--mute);line-height:1.6}
+
+/* ---------- sections ---------- */
+section{padding:104px 0}
+.sh{max-width:720px;margin-bottom:48px}
+.kicker{font-size:14px;font-weight:600;color:var(--nile);letter-spacing:.2px}
+h2{font-family:var(--kufi);font-weight:700;font-size:clamp(30px,3.6vw,44px);line-height:1.3;margin:8px 0 14px}
+.sh p{color:var(--mute);font-size:18px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s;position:relative}
+.step{padding:0 0 0 28px;position:relative}
+.step .n{font-family:var(--kufi);font-size:15px;font-weight:700;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1.5px solid var(--line);color:var(--nile);position:relative;z-index:1}
+.steps:before{content:"";position:absolute;top:20px;right:20px;left:12%;height:1.5px;background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 12px)}
+.step h3{font-size:19px;margin:18px 0 6px}
+.step p{color:var(--mute);font-size:15.5px}
+.step p b{color:var(--ink);font-weight:600}
+
+/* features */
+.feat{background:var(--card);border-block:1px solid var(--line)}
+.fgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.f{background:var(--paper);border-radius:var(--r);padding:28px;grid-column:span 2;position:relative;overflow:hidden}
+.f.big{grid-column:span 3}
+.f.dark{background:var(--ink);color:#fff}
+.f.dark p{color:rgba(255,255,255,.7)}
+.f .ic{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;background:#fff;color:var(--nile);margin-bottom:18px;box-shadow:0 1px 0 var(--line)}
+.f.dark .ic{background:rgba(255,255,255,.08);color:var(--brass2);box-shadow:none}
+.f .ic svg{width:22px;height:22px}
+.f h3{font-size:20px;margin-bottom:8px}
+.f p{color:var(--mute);font-size:15.5px}
+.tracks{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tracks span{font-size:13px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.12)}
+.legend{display:flex;gap:16px;margin-top:16px;font-size:13.5px;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:14px;height:14px;border-radius:4px}
+
+/* try it */
+.try .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.pad{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 30px 60px -40px rgba(15,36,48,.4)}
+.pad .grid{grid-template-columns:58px repeat(6,1fr);gap:5px}
+.pad .cell{height:52px}
+.pad .chip{cursor:grab;touch-action:none;user-select:none;font-size:12.5px;transition:transform .12s,box-shadow .12s}
+.pad .chip:hover{transform:translateY(-1px);box-shadow:0 6px 14px -6px rgba(15,36,48,.5)}
+.pad .chip.lock{cursor:not-allowed}
+.pad .chip.lock:after{content:"";position:absolute;top:5px;left:6px;width:12px;height:12px;background:currentColor;opacity:.75;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E") center/contain no-repeat}
+.pad .cell.okd{background:#DDF0E6;box-shadow:inset 0 0 0 2px var(--ok)}
+.pad .cell.warnd{background:#FBF0D3;box-shadow:inset 0 0 0 2px var(--warn)}
+.pad .cell.badd{background:#F7E1DE}
+.pad .cell.over{transform:scale(1.04)}
+.drag{position:fixed;z-index:100;pointer-events:none;border-radius:8px;box-shadow:0 18px 36px -10px rgba(15,36,48,.6);transform:rotate(-2deg)}
+.msg{margin-top:14px;min-height:46px;font-size:14.5px;border-radius:10px;padding:11px 14px;background:var(--paper);color:var(--mute);display:flex;align-items:center;gap:10px;transition:background .2s,color .2s}
+.msg.ok{background:#E3F3EA;color:#1F6A47}
+.msg.warn{background:#FBF1D6;color:#7A5A06}
+.msg.bad{background:#F8E3E0;color:#8E2F25}
+.try ul{list-style:none;margin-top:22px;display:grid;gap:12px}
+.try li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+.try li i{width:14px;height:14px;border-radius:4px;flex:none;margin-top:7px}
+.reset{margin-top:10px;background:none;border:0;color:var(--nile);font:600 14px var(--sans);cursor:pointer;padding:4px 0}
+
+/* download */
+.dl{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.dl:before{content:"";position:absolute;inset:0;background:
+  linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px) 0 0/100% 44px,
+  linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px) 0 0/44px 100%}
+.dl .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+.dl h2{color:#fff}
+.dl .sh p{color:rgba(255,255,255,.7)}
+.dl .kicker{color:var(--brass2)}
+.trial{display:flex;gap:18px;align-items:center;margin:8px 0 30px;padding:18px 20px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.trial .big{font-family:var(--kufi);font-size:46px;line-height:1;color:var(--brass2)}
+.trial p{font-size:15.5px;color:rgba(255,255,255,.78)}
+.install{background:#fff;color:var(--ink);border-radius:18px;padding:28px}
+.install h3{font-size:19px;margin-bottom:16px}
+.install ol{list-style:none;counter-reset:i;display:grid;gap:16px}
+.install li{counter-increment:i;display:grid;grid-template-columns:30px 1fr;gap:12px;font-size:15.5px}
+.install li:before{content:counter(i);font-family:var(--kufi);font-weight:700;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--paper);color:var(--nile);font-size:14px}
+.install code{font-family:var(--sans);direction:ltr;unicode-bidi:isolate;background:var(--paper);border:1px solid var(--line);padding:1px 7px;border-radius:6px;font-size:13.5px;font-weight:600;white-space:nowrap;display:inline-block;line-height:1.6;margin:2px 0}
+.req{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line);display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;font-size:14px;color:var(--mute)}
+.req b{display:block;color:var(--ink);font-size:15px}
+
+/* faq */
+/* real screenshots */
+.real{background:var(--card);border-bottom:1px solid var(--line);padding-bottom:96px}
+.stabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.stabs button{border:1px solid var(--line);background:var(--paper);color:var(--ink2);font:600 15px var(--sans);padding:9px 18px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
+.stabs button:hover{border-color:var(--ink2)}
+.stabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.frame{border-radius:16px;overflow:hidden;background:#0F2430;box-shadow:0 50px 90px -50px rgba(15,36,48,.65),0 0 0 1px var(--line)}
+.fbar{display:flex;align-items:center;gap:7px;padding:11px 16px;background:#0F2430;color:rgba(255,255,255,.55);font-size:13px}
+.fbar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.2)}
+.fbar span{margin-inline-start:10px}
+.frame img{display:block;width:100%;height:auto;background:#EEF2F2;transition:opacity .25s}
+.scap{margin-top:16px;color:var(--mute);font-size:16px;min-height:3.4em;max-width:52em}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 28px;display:flex;flex-direction:column;position:relative}
+.plan.pick{border:2px solid var(--brass);box-shadow:0 30px 60px -40px rgba(192,138,46,.7)}
+.plan .tag{position:absolute;top:-13px;inset-inline-start:24px;background:var(--brass);color:#fff;font-size:13px;font-weight:600;padding:3px 12px;border-radius:999px}
+.plan h3{font-size:19px}
+.plan .who{color:var(--mute);font-size:14.5px;margin-top:2px}
+.price{display:flex;align-items:baseline;gap:8px;margin:20px 0 4px}
+.price b{font-family:var(--kufi);font-size:48px;line-height:1;color:var(--ink)}
+.price span{color:var(--mute);font-size:15px}
+.per{font-size:14px;color:var(--mute)}
+.plan ul{list-style:none;margin:22px 0 26px;display:grid;gap:10px;font-size:15.5px}
+.plan li{display:flex;gap:10px;align-items:flex-start}
+.plan li:before{content:"";flex:none;width:18px;height:18px;margin-top:5px;border-radius:50%;background:#E3F3EA url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232E8F62' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+.plan .btn{margin-top:auto;justify-content:center}
+.plan .btn.line{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.plan .btn.line:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.pnote{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 26px;font-size:14.5px;color:var(--mute)}
+.pnote span{display:inline-flex;gap:8px;align-items:center}
+.pnote span:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--nile2)}
+.compare{margin-top:44px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.compare table{width:100%;border-collapse:collapse;font-size:15px}
+.compare th,.compare td{padding:14px 18px;text-align:start;border-bottom:1px solid var(--line)}
+.compare th{font-size:13.5px;color:var(--mute);font-weight:600;background:var(--paper)}
+.compare tr:last-child td{border-bottom:0}
+.compare td:first-child{font-weight:600}
+.compare .us td{background:#FBF5EA}
+.compare .y{color:var(--ok);font-weight:600}.compare .n{color:var(--mute)}
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;font-weight:600;font-size:18px;display:flex;align-items:center;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";margin-inline-start:auto;width:12px;height:12px;border-inline-start:2px solid var(--nile);border-bottom:2px solid var(--nile);transform:rotate(-45deg);transition:transform .2s;flex:none}
+details[open] summary:after{transform:rotate(135deg)}
+details p{color:var(--mute);margin-top:10px;font-size:16px;max-width:42em}
+
+footer{background:var(--card);border-top:1px solid var(--line);padding:30px 0;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+footer .brand{color:var(--ink);font-size:18px}
+footer .mark{width:28px;height:28px;padding:5px;background:var(--ink)}
+.wa{display:none}
+.has-wa .wa{display:inline-flex}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.on{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .nav{display:none}
+  .hero{padding-top:48px}
+  .hero .wrap,.try .wrap,.dl .wrap,.faq .wrap{grid-template-columns:1fr;gap:40px}
+  .facts .wrap{grid-template-columns:1fr 1fr}
+  .fact:nth-child(3){border-inline-start:0}
+  .fact{border-top:1px solid var(--line)}
+  .steps{grid-template-columns:1fr 1fr;gap:36px 0}
+  .steps:before{display:none}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .f,.f.big{grid-column:span 2}
+  .plans{grid-template-columns:1fr;gap:26px}
+  .compare{overflow-x:auto}.compare table{min-width:620px}
+  section{padding:76px 0}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .bar .btn span.t{display:none}
+  .facts .wrap,.steps{grid-template-columns:1fr}
+  .fact{border-inline-start:0}
+  .board{padding:12px 10px 16px}
+  .grid{grid-template-columns:44px repeat(7,1fr);gap:3px}
+  .chip{padding:0 4px;font-size:10px}.chip small{display:none}.lg{display:none}
+  .pad{padding:14px}
+  .pad .grid{grid-template-columns:40px repeat(6,1fr);gap:4px}
+  .pad .cell{height:46px}
+  .pad .chip{font-size:11px}
+  .req{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="جدولي برو"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>جدولي برو</a>
+    <nav class="nav" aria-label="أقسام الصفحة">
+      <a href="#how">بيشتغل إزاي</a>
+      <a href="#features">المميزات</a>
+      <a href="#try">جرّب السحب</a>
+      <a href="#pricing">الأسعار</a>
+      <a href="#faq">أسئلة شائعة</a>
+    </nav>
+    <span class="sp"></span>
+    <a class="btn gold sm" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19h14"/></svg><span class="t">نزّل البرنامج</span></a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">للمدارس الثانوية المصرية · جاهز لنظام البكالوريا 2026</div>
+      <h1 id="h1">جدول المدرسة كله<br><em>في دقايق،</em> مش أسابيع.</h1>
+      <p class="lead">جدولي برو بيوزّع حصص كل الفصول والمعلمين من غير ما معلم يتحط في فصلين في نفس الحصة. وبعدها التحكم كله في إيدك: تسحب أي حصة لمكان تاني، والبرنامج يقولك على طول إذا النقل سليم ولا لأ.</p>
+      <div class="cta">
+        <a class="btn gold" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19h14"/></svg>نزّل البرنامج وجرّبه مجاناً</a>
+        <a class="btn ghost" href="#try">جرّب تحريك الحصص</a>
+      </div>
+      <div class="pline">من <b class="num" data-price="gov"></b> جنيه للسنة الدراسية كلها · <a href="#pricing">شوف الأسعار</a><br><span>ومتدفعش ولا جنيه غير لما تشوف جدول مدرستك الحقيقي جاهز.</span></div>
+      <div class="meta"><span>تجربة 14 يوم بكل المزايا</span><span>ويندوز 10 و11</span><span>بيشتغل من غير إنترنت</span></div>
+    </div>
+
+    <div class="board" id="board" aria-label="مثال لجدول فصل بيتولّد تلقائياً">
+      <div class="bhead"><b>جدول فصل ٢/٣</b><span style="color:var(--mute)">· مسار الطب وعلوم الحياة</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="tabs" aria-hidden="true"><span>المعلم</span><span class="on">الفصل</span><span>الجدول العام</span></div>
+      <div class="grid" id="bgrid"></div>
+      <div class="status">
+        <span><b class="num" id="cnt">0</b> / <span class="num">35</span> حصة</span>
+        <span class="prog"><i id="bar"></i></span>
+        <span class="ok-badge" id="okb"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>مفيش ولا تعارض</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="facts">
+  <div class="wrap">
+    <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M8.5 8.6A6 6 0 0 0 6 13.5M5 9.5a10 10 0 0 0-2 2.4M12 19h.01M9.2 16.2a4 4 0 0 1 5.6 0M15 9.9a10 10 0 0 1 6 2"/></svg><div><b>من غير إنترنت</b><span>كل الشغل على جهاز المدرسة</span></div></div>
+    <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div><b>بياناتك عندك</b><span>محدش بيشوف بيانات مدرستك</span></div></div>
+    <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><div><b>تحديثات موقّعة</b><span>البرنامج بيتأكد من التحديث قبل ما يركّبه</span></div></div>
+    <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h16"/></svg><div><b>عربي بالكامل</b><span>من اليمين للشمال، وبالمصطلحات اللي تعرفها</span></div></div>
+  </div>
+</div>
+
+<section class="real" id="real" aria-labelledby="r-h">
+  <div class="wrap">
+    <div class="sh rv">
+      <div class="kicker">البرنامج الحقيقي</div>
+      <h2 id="r-h">ده شكل البرنامج على جهازك</h2>
+      <p>صور من البرنامج نفسه بمدرسة نموذجية جاهزة جواه: 12 فصل و28 معلم و436 حصة في الأسبوع، اتوزعوا كلهم من غير ولا تعارض.</p>
+    </div>
+    <div class="shots rv">
+      <div class="stabs" role="tablist" aria-label="شاشات البرنامج">
+        <button role="tab" aria-selected="true" data-i="0">لوحة القيادة</button>
+        <button role="tab" aria-selected="false" data-i="1">جدول الفصل</button>
+        <button role="tab" aria-selected="false" data-i="2">الجدول العام</button>
+        <button role="tab" aria-selected="false" data-i="3">جدول المعلم</button>
+        <button role="tab" aria-selected="false" data-i="4">الوضع الليلي</button>
+      </div>
+      <figure class="frame">
+        <div class="fbar" aria-hidden="true"><i></i><i></i><i></i><span>جدولي برو</span></div>
+        <img id="shot" src="img/dash.jpg" width="1800" height="1125" alt="لوحة القيادة في جدولي برو" loading="lazy">
+      </figure>
+      <p class="scap" id="scap"></p>
+    </div>
+  </div>
+</section>
+
+<section id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="sh rv">
+      <div class="kicker">بيشتغل إزاي</div>
+      <h2 id="how-h">أربع خطوات، والجدول جاهز للطباعة</h2>
+      <p>بتدخّل بيانات المدرسة مرة واحدة، والبرنامج بيعمل الباقي.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><div class="n">١</div><h3>دخّل بيانات المدرسة</h3><p>المعلمين، والصفوف والفصول، والمواد، وعدد الحصص في اليوم.</p></div>
+      <div class="step rv"><div class="n">٢</div><h3>حدّد الخطة الدراسية</h3><p>عدد حصص كل مادة في كل صف، أو طبّق <b>قالب البكالوريا 2026</b> بضغطة واحدة.</p></div>
+      <div class="step rv"><div class="n">٣</div><h3>اسند المعلمين</h3><p>مين بيدرّس إيه في كل فصل، وأوقات المعلم اللي مش متاح فيها.</p></div>
+      <div class="step rv"><div class="n">٤</div><h3>اضغط «توليد الجدول»</h3><p>وبعدها عدّل اللي انت عايزه بالسحب، واطبع أو صدّر PDF وExcel.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="feat" id="features" aria-labelledby="f-h">
+  <div class="wrap">
+    <div class="sh rv">
+      <div class="kicker">المميزات</div>
+      <h2 id="f-h">معمول لجدول المدرسة المصرية، مش برنامج عام</h2>
+      <p>كل حاجة هنا جت من شغل لجان الجداول الحقيقي: المسارات، والمجموعات، والحصص المزدوجة، والمعلم اللي بيدرّس في أكتر من صف.</p>
+    </div>
+    <div class="fgrid">
+      <div class="f big dark rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v4M15 3v4M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="m9 15 2 2 4-4"/></svg></div>
+        <h3>نظام البكالوريا 2026 جاهز</h3>
+        <p>بضغطة واحدة بيتجهّز الأول الثانوي، ومسارات الصف الثاني والثالث بموادها. والمادة الاختيارية بتقسم الفصل مجموعتين في نفس الحصة، كل مجموعة بمعلمها.</p>
+        <div class="tracks"><span>الطب وعلوم الحياة</span><span>الهندسة وعلوم الحاسب</span><span>الأعمال</span><span>الآداب والفنون</span></div>
+      </div>
+      <div class="f big rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12m0-6.5v-1a1.5 1.5 0 0 1 3 0V12m0-5.5a1.5 1.5 0 0 1 3 0V12m0-3.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2a6 6 0 0 1-5.2-3L3.6 15a1.5 1.5 0 0 1 2.6-1.5L8 16"/></svg></div>
+        <h3>تحكم كامل بالسحب</h3>
+        <p>اسحب أي حصة في جدول المعلم، أو جدول الفصل، أو الجدول العام للفصول والمعلمين. قبل ما تسيبها، الخانات بتتلوّن:</p>
+        <div class="legend"><span><i style="background:#DDF0E6;box-shadow:inset 0 0 0 2px var(--ok)"></i>مسموح</span><span><i style="background:#FBF0D3;box-shadow:inset 0 0 0 2px var(--warn)"></i>فيه تعارض، والبرنامج بيسألك</span><span><i style="background:#F7E1DE"></i>مقفول</span></div>
+      </div>
+      <div class="f rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg></div>
+        <h3>توليد بدون تعارض</h3>
+        <p>مفيش معلم في فصلين في نفس الوقت، والبرنامج بيقلّل الفراغات بين حصص المعلم وبيملا يوم الفصل من غير خانات فاضية في النص.</p>
+      </div>
+      <div class="f rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+        <h3>قفل الحصة والحصص المزدوجة</h3>
+        <p>اقفل أي حصة في مكانها عشان محدش يحرّكها، وحدّد المواد اللي محتاجة حصتين ورا بعض.</p>
+      </div>
+      <div class="f rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><path d="M6 14h12v7H6z"/></svg></div>
+        <h3>طباعة وPDF وExcel</h3>
+        <p>جدول كل معلم وكل فصل والجدول العام، جاهزين للطباعة أو للإرسال على واتساب.</p>
+      </div>
+      <div class="f rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg></div>
+        <h3>مستخدمين وصلاحيات</h3>
+        <p>كل واحد في اللجنة بيدخل بحسابه وصلاحياته، وكل تعديل بيتسجّل باسم اللي عمله.</p>
+      </div>
+      <div class="f rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
+        <h3>تنبيهات قبل ما تقع في المشكلة</h3>
+        <p>لو الخطة الدراسية ناقصة، أو معلم حصصه أكتر من المتاح، البرنامج بيقولك فين المشكلة وإزاي تحلّها.</p>
+      </div>
+      <div class="f rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
+        <h3>تحديثات تلقائية</h3>
+        <p>لما تنزل نسخة جديدة البرنامج بيبلّغك، وبيتأكد من توقيعها قبل ما يركّبها. بياناتك بتفضل زي ما هي.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="try" id="try" aria-labelledby="t-h">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">جرّب بنفسك</div>
+      <h2 id="t-h">اسحب أي حصة لمكان تاني</h2>
+      <p style="color:var(--mute);font-size:18px">ده جزء من جدول فصل حقيقي زي اللي في البرنامج. وانت ماسك الحصة، الخانات بتتلوّن عشان تعرف قبل ما تسيبها.</p>
+      <ul>
+        <li><i style="background:#DDF0E6;box-shadow:inset 0 0 0 2px var(--ok)"></i><span><b>أخضر:</b> النقل سليم، والمعلم فاضي في الوقت ده.</span></li>
+        <li><i style="background:#FBF0D3;box-shadow:inset 0 0 0 2px var(--warn)"></i><span><b>أصفر:</b> المعلم عنده حصة في فصل تاني في الوقت ده. البرنامج بيسألك قبل ما ينقل.</span></li>
+        <li><i style="background:#F7E1DE"></i><span><b>أحمر:</b> حصة مقفولة، مينفعش تتحرك.</span></li>
+      </ul>
+    </div>
+    <div class="pad rv">
+      <div class="bhead" style="margin-bottom:14px"><b>جدول فصل ١/٢</b><span style="color:var(--mute)">· الصف الأول الثانوي</span></div>
+      <div class="grid" id="pgrid"></div>
+      <div class="msg" id="msg" role="status" aria-live="polite">امسك أي حصة واسحبها.</div>
+      <button class="reset" id="reset" type="button">رجّع الجدول زي ما كان</button>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" aria-labelledby="p-h">
+  <div class="wrap">
+    <div class="sh rv">
+      <div class="kicker">الأسعار</div>
+      <h2 id="p-h">سعر واحد واضح للسنة الدراسية كلها</h2>
+      <p>من غير اشتراك شهري، ومن غير حد لعدد الفصول أو المعلمين. جرّب الأول، وادفع لما تتأكد إن البرنامج مناسب لمدرستك.</p>
+    </div>
+    <div class="plans">
+      <div class="plan rv">
+        <h3>تجربة مجانية</h3>
+        <div class="who">لأي مدرسة عايزة تجرّب الأول</div>
+        <div class="price"><b class="num">0</b><span>جنيه</span></div>
+        <div class="per">14 يوم</div>
+        <ul>
+          <li>كل المزايا من غير استثناء</li>
+          <li>من غير بيانات دفع</li>
+          <li>الطباعة عليها علامة «نسخة تجريبية»</li>
+          <li>بياناتك بتفضل بعد التفعيل</li>
+        </ul>
+        <a class="btn line" href="#download">نزّل وجرّب</a>
+      </div>
+      <div class="plan rv">
+        <h3>مدرسة حكومية</h3>
+        <div class="who">المدارس الثانوية الحكومية والتجريبية</div>
+        <div class="price"><b class="num" data-price="gov"></b><span>جنيه</span></div>
+        <div class="per">للسنة الدراسية</div>
+        <ul>
+          <li>كل المزايا والتحديثات طول السنة</li>
+          <li>على جهاز كمبيوتر واحد</li>
+          <li>فصول ومعلمين من غير حد</li>
+          <li>قالب البكالوريا 2026 جاهز</li>
+        </ul>
+        <a class="btn line buy" href="#download" data-plan="مدرسة حكومية">اطلب الترخيص</a>
+      </div>
+      <div class="plan pick rv">
+        <span class="tag">للمدارس الخاصة</span>
+        <h3>مدرسة خاصة أو لغات</h3>
+        <div class="who">الخاصة، واللغات، والدولية</div>
+        <div class="price"><b class="num" data-price="pvt"></b><span>جنيه</span></div>
+        <div class="per">للسنة الدراسية</div>
+        <ul>
+          <li>كل اللي في باقة الحكومي</li>
+          <li>على 3 أجهزة في المدرسة بنفس الترخيص</li>
+          <li>تنقل الشغل بين الأجهزة بالنسخة الاحتياطية</li>
+        </ul>
+        <a class="btn gold buy" href="#download" data-plan="مدرسة خاصة أو لغات">اطلب الترخيص</a>
+      </div>
+    </div>
+    <div class="pnote rv"><span>التجديد بنفس السعر كل سنة دراسية</span><span>الترخيص بيتفعّل بكود على جهاز المدرسة</span><span>أكتر من مدرسة؟ كلّمنا على سعر خاص</span></div>
+
+    <div class="compare rv" role="region" aria-label="مقارنة مع البدائل">
+      <table>
+        <thead><tr><th>البديل</th><th>السعر</th><th>عربي ومصري</th><th>البكالوريا 2026</th><th>من غير إنترنت</th></tr></thead>
+        <tbody>
+          <tr class="us"><td>جدولي برو</td><td class="num"><span data-price="gov"></span> – <span data-price="pvt"></span> ج / سنة</td><td class="y">أيوه</td><td class="y">جاهز</td><td class="y">أيوه</td></tr>
+          <tr><td>برامج أجنبية مترجمة</td><td>من 150 لـ 700 دولار</td><td class="n">ترجمة بس</td><td class="n">تجهزه بنفسك</td><td class="y">أيوه</td></tr>
+          <tr><td>منصات جداول خليجية</td><td>من 200 لـ 400 ريال سعودي / سنة</td><td class="n">نظام خليجي</td><td class="n">لأ</td><td class="n">حسب المنصة</td></tr>
+          <tr><td>الجدول باليد</td><td>أسابيع من شغل اللجنة</td><td class="y">أيوه</td><td class="n">تجهزه بنفسك</td><td class="y">أيوه</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="dl" id="download" aria-labelledby="d-h">
+  <div class="wrap">
+    <div class="rv">
+      <div class="sh" style="margin-bottom:28px">
+        <div class="kicker">التنزيل</div>
+        <h2 id="d-h">جهّز جدول الترم التاني من النهارده</h2>
+        <p>نسخة واحدة فيها كل المزايا. جرّبها على جدول مدرستك الحقيقي، وادفع بس لما تتأكد إنها مناسبة ليك.</p>
+      </div>
+      <div class="trial">
+        <div class="big num">14</div>
+        <p><b style="color:#fff">يوم تجربة مجانية بكل المزايا.</b><br>الجداول المطبوعة في فترة التجربة عليها علامة «نسخة تجريبية». بعدها فعّل البرنامج بمفتاح ترخيص، وبياناتك بتفضل زي ما هي.</p>
+      </div>
+      <div class="cta" style="margin-top:0">
+        <a class="btn gold" id="dlbtn" href="https://github.com/alzahaby21/jadwaly-updates/releases/latest/download/GadwalyPro-Setup-1.2.0.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19h14"/></svg>نزّل البرنامج لويندوز</a>
+        <a class="btn ghost wa" id="wabtn" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>اطلب الترخيص على واتساب</a>
+      </div>
+      <div class="meta" style="margin-top:16px"><span>الإصدار 1.2</span><span>ملف تنصيب 116 ميجا</span><span>أول ما يفتح بيعرض عليك آخر تحديث</span></div>
+    </div>
+    <div class="install rv">
+      <h3>التنصيب في دقيقتين</h3>
+      <ol>
+        <li><span>نزّل الملف <code>GadwalyPro-Setup-1.2.0.exe</code> وافتحه.</span></li>
+        <li><span>لو ويندوز طلّع رسالة <code>Windows protected your PC</code> اضغط <code>More info</code> وبعدين <code>Run anyway</code>. دي رسالة عادية مع أي برنامج جديد.</span></li>
+        <li><span>اختار مكان التنصيب واضغط تنصيب. هتلاقي أيقونة «جدولي برو» على سطح المكتب.</span></li>
+        <li><span>افتح البرنامج، واعمل حساب المدير، وابدأ بإدخال بيانات المدرسة.</span></li>
+      </ol>
+      <div class="req">
+        <div><b>نظام التشغيل</b>ويندوز 10 أو 11 (64 بت)</div>
+        <div><b>المساحة</b>نص جيجا فاضية تكفي</div>
+        <div><b>الإنترنت</b>مش مطلوب، إلا للتحديثات</div>
+        <div><b>الجهاز</b>أي كمبيوتر مكتبي أو لابتوب</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="q-h">
+  <div class="wrap">
+    <div class="sh rv"><div class="kicker">أسئلة شائعة</div><h2 id="q-h">قبل ما تنزّل</h2></div>
+    <div class="rv">
+      <details><summary>هل البرنامج محتاج إنترنت؟</summary><p>لأ. كل الشغل على جهاز المدرسة من غير إنترنت. الإنترنت بيتستخدم بس عشان البرنامج يعرف لو فيه تحديث جديد.</p></details>
+      <details><summary>بيانات المدرسة بتتحفظ فين؟</summary><p>على نفس الجهاز اللي عليه البرنامج، ومحدش غيرك بيوصلها. وتقدر تاخد نسخة احتياطية في أي وقت وترجّعها.</p></details>
+      <details><summary>إيه اللي بيحصل بعد الـ14 يوم التجربة؟</summary><p>بياناتك بتفضل محفوظة وتقدر تتصفحها. التوليد والطباعة والتصدير بيقفوا لحد ما تفعّل البرنامج بمفتاح ترخيص.</p></details>
+      <details><summary>ينفع أعدّل الجدول بعد ما يتولّد؟</summary><p>طبعاً. اسحب أي حصة في جدول المعلم أو الفصل أو الجدول العام، والبرنامج بيقولك لو النقل عامل تعارض قبل ما ينفّذه. وتقدر تقفل أي حصة في مكانها.</p></details>
+      <details><summary>البرنامج بيدعم نظام البكالوريا الجديد؟</summary><p>أيوه. فيه قالب جاهز للبكالوريا المصرية 2026 بالمسارات الأربعة والمواد الاختيارية. حصص الصف الثالث مقترحة لحد ما الوزارة تنشرها رسمياً، وتقدر تعدّلها.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>جدولي برو</span>
+    <span>منظومة جداول الحصص للمدارس الثانوية المصرية</span>
+    <span style="flex:1"></span>
+    <a href="#download" style="color:var(--nile);font-weight:600">نزّل البرنامج</a>
+  </div>
+</footer>
+
+<script>
+/* رقم واتساب البائع: اكتبه هنا بالصيغة الدولية من غير + (مثال: 2010xxxxxxxx). لو فاضي، زر واتساب مش هيظهر. */
+const WHATSAPP = '';
+/* الأسعار بالجنيه المصري للسنة الدراسية: غيّرها من هنا وهتتغير في كل الصفحة */
+const PRICES = { gov: 1499, pvt: 2999 };
+document.querySelectorAll('[data-price]').forEach(el => { el.textContent = PRICES[el.dataset.price].toLocaleString('en-US'); });
+if (WHATSAPP) {
+  document.body.classList.add('has-wa');
+  document.getElementById('wabtn').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('السلام عليكم، عايز أطلب ترخيص جدولي برو');
+  document.querySelectorAll('.buy').forEach(a => { a.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('السلام عليكم، عايز أطلب ترخيص جدولي برو (باقة ' + a.dataset.plan + ')'); a.target = '_blank'; a.rel = 'noopener'; });
+}
+
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SUB = {
+  ar:['عربي','#0F5C6E','أ. منى'], en:['إنجليزي','#7A4FA3','أ. كريم'], ma:['رياضيات','#C08A2E','أ. حسام'],
+  py:['فيزياء','#2E7DB8','أ. سامي'], ch:['كيمياء','#2E8F62','أ. هالة'], bi:['أحياء','#4E9A3A','أ. رانيا'],
+  hi:['تاريخ','#A35A3C','أ. وليد'], re:['دين','#6B7A2E','أ. محمود'], f2:['فرنساوي','#B5466B','أ. نادية'],
+  pe:['رياضة','#3D6B8F','أ. طارق'], sc:['علوم','#1F8A8A','أ. هبة'], ph:['فلسفة','#8A5A9E','أ. عمرو']
+};
+const DAYS = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس'];
+const ORD = ['١','٢','٣','٤','٥','٦','٧'];
+
+function chipEl(k){
+  const s = SUB[k], c = document.createElement('div');
+  c.className = 'chip'; c.style.background = s[1];
+  c.innerHTML = s[0] + '<small>' + s[2] + '</small>';
+  return c;
+}
+
+/* ---------- hero board ---------- */
+(function(){
+  const g = document.getElementById('bgrid');
+  const plan = [
+    ['ar','bi','bi','en','ch','py','re'],
+    ['en','ar','ma','py','ch','hi','pe'],
+    ['bi','ch','ar','ar','en','ma','py'],
+    ['py','en','bi','ch','ar','hi','ma'],
+    ['ch','ar','en','bi','py','ma','f2']
+  ];
+  g.innerHTML = '<div></div>' + ORD.map(o => '<div class="h"><span class="lg">الحصة </span>' + o + '</div>').join('');
+  const cells = [];
+  DAYS.forEach((d,i) => {
+    g.insertAdjacentHTML('beforeend','<div class="d">' + d + '</div>');
+    plan[i].forEach((k,j) => { const c = document.createElement('div'); c.className = 'cell'; g.appendChild(c); cells.push({c,k,i,j}); });
+  });
+  const cnt = document.getElementById('cnt'), bar = document.getElementById('bar'), okb = document.getElementById('okb');
+  const board = document.getElementById('board');
+  const order = cells.slice().sort(() => Math.random() - .5);
+  function fill(n){ const x = order[n]; const ch = chipEl(x.k); ch.classList.add('in'); x.c.appendChild(ch); cnt.textContent = n+1; bar.style.width = ((n+1)/35*100)+'%'; }
+  function finish(){ okb.classList.add('on'); }
+  function run(){
+    if (RM){ for (let n=0;n<35;n++) fill(n); finish(); return; }
+    let n = 0;
+    const t = setInterval(() => { fill(n++); if (n>=35){ clearInterval(t); finish(); setTimeout(demoMove, 1200); } }, 70);
+  }
+  /* بعد التوليد: حصة بتتسحب لمكان تاني عشان يبان التحكم اليدوي */
+  function demoMove(){
+    const a = cells.find(x => x.i===4 && x.j===6), b = cells.find(x => x.i===1 && x.j===6);
+    const ca = a.c.firstChild, cb = b.c.firstChild; if (!ca || !cb) return;
+    const br = board.getBoundingClientRect(), ra = a.c.getBoundingClientRect(), rb = b.c.getBoundingClientRect();
+    const gh = ca.cloneNode(true); gh.classList.remove('in'); gh.className = 'chip ghostchip';
+    Object.assign(gh.style,{left:(ra.left-br.left)+'px',top:(ra.top-br.top)+'px',width:ra.width+'px',height:ra.height+'px',inset:'auto'});
+    board.appendChild(gh); ca.style.opacity = .25;
+    requestAnimationFrame(() => { gh.style.transform = 'scale(1.08) rotate(-2deg)'; });
+    setTimeout(() => { b.c.classList.add('target'); gh.style.left = (rb.left-br.left)+'px'; gh.style.top = (rb.top-br.top)+'px'; }, 350);
+    setTimeout(() => {
+      b.c.classList.remove('target'); gh.remove();
+      a.c.innerHTML = ''; b.c.innerHTML = '';
+      const na = chipEl(b.k), nb = chipEl(a.k); na.classList.add('in'); nb.classList.add('in');
+      a.c.appendChild(na); b.c.appendChild(nb); const t = a.k; a.k = b.k; b.k = t;
+    }, 1400);
+  }
+  const io = new IntersectionObserver(es => { if (es[0].isIntersecting){ io.disconnect(); setTimeout(run, 300); } }, {threshold:.3});
+  io.observe(board);
+})();
+
+/* ---------- try it: drag & drop ---------- */
+(function(){
+  const g = document.getElementById('pgrid'), msg = document.getElementById('msg');
+  const D3 = DAYS.slice(0,4), P = 6;
+  const START = [
+    ['ar','ma','en','sc','hi','pe'],
+    ['ma','ar','sc','en','ph','re'],
+    ['en','sc','ar','ma','f2','hi'],
+    ['sc','en','ma','ar','ph','f2']
+  ];
+  const LOCK = {'1_5':1};                 /* حصة الدين مقفولة */
+  /* المعلم مشغول في فصل تاني في الأوقات دي */
+  const BUSY = { ma:['0_4','2_1','3_5'], en:['1_4','3_0','0_5'], ar:['2_4','1_5','3_2'], sc:['0_0','2_5','1_1'],
+                 hi:['1_0','3_3'], ph:['0_2','2_2'], f2:['0_3','1_2'], pe:['2_0','3_4'], re:['0_1'] };
+  let tt;
+  function build(){
+    tt = START.map(r => r.slice());
+    g.innerHTML = '<div></div>' + ORD.slice(0,P).map(o => '<div class="h"><span class="lg">الحصة </span>' + o + '</div>').join('');
+    D3.forEach((d,i) => {
+      g.insertAdjacentHTML('beforeend','<div class="d">' + d + '</div>');
+      for (let j=0;j<P;j++){
+        const c = document.createElement('div'); c.className = 'cell'; c.dataset.k = i+'_'+j; g.appendChild(c);
+        const ch = chipEl(tt[i][j]); ch.dataset.k = i+'_'+j; if (LOCK[i+'_'+j]) ch.classList.add('lock');
+        c.appendChild(ch);
+      }
+    });
+  }
+  const at = k => { const [i,j] = k.split('_').map(Number); return tt[i][j]; };
+  function state(from,to){
+    if (from===to) return null;
+    if (LOCK[to] || LOCK[from]) return 'badd';
+    const a = at(from), b = at(to);
+    if ((BUSY[a]||[]).includes(to) || (BUSY[b]||[]).includes(from)) return 'warnd';
+    return 'okd';
+  }
+  function say(t,cls){ msg.className = 'msg' + (cls ? ' '+cls : ''); msg.textContent = t; }
+  let drag = null;
+  g.addEventListener('pointerdown', e => {
+    const ch = e.target.closest('.chip'); if (!ch) return;
+    const k = ch.dataset.k;
+    if (LOCK[k]) { say('الحصة دي مقفولة في مكانها، مينفعش تتحرك.','bad'); return; }
+    e.preventDefault();
+    const r = ch.getBoundingClientRect();
+    const gh = ch.cloneNode(true); gh.classList.add('drag');
+    Object.assign(gh.style,{width:r.width+'px',height:r.height+'px',left:r.left+'px',top:r.top+'px',inset:'auto'});
+    document.body.appendChild(gh); ch.style.opacity = .3;
+    drag = {k, ch, gh, dx:e.clientX-r.left, dy:e.clientY-r.top, over:null};
+    g.querySelectorAll('.cell').forEach(c => { const s = state(k,c.dataset.k); if (s) c.classList.add(s); });
+    const s = SUB[at(k)]; say('ماسك حصة ' + s[0] + ' (' + s[2] + '). سيبها في خانة خضرا.');
+  });
+  addEventListener('pointermove', e => {
+    if (!drag) return;
+    drag.gh.style.left = (e.clientX-drag.dx)+'px'; drag.gh.style.top = (e.clientY-drag.dy)+'px';
+    const el = document.elementFromPoint(e.clientX,e.clientY), c = el && el.closest('#pgrid .cell');
+    if (drag.over && drag.over!==c) drag.over.classList.remove('over');
+    drag.over = c; if (c) c.classList.add('over');
+  });
+  function end(){
+    if (!drag) return;
+    const {k, ch, gh, over} = drag; drag = null; gh.remove(); ch.style.opacity = '';
+    const to = over && over.dataset.k, s = to && state(k,to);
+    g.querySelectorAll('.cell').forEach(c => c.classList.remove('okd','warnd','badd','over'));
+    if (!s) { say('امسك أي حصة واسحبها.'); return; }
+    const A = SUB[at(k)], B = SUB[at(to)];
+    if (s==='badd'){ say('الخانة دي فيها حصة مقفولة، النقل اتلغى.','bad'); return; }
+    if (s==='warnd'){
+      const t = (BUSY[at(k)]||[]).includes(to) ? A : B;
+      if (!confirm(t[2] + ' عنده حصة في فصل تاني في الوقت ده.\n\nتنقلها برضه؟ هتظهر بالأحمر كتعارض لحد ما تحلّه.')) { say('النقل اتلغى، والجدول زي ما هو.'); return; }
+    }
+    const [i1,j1] = k.split('_').map(Number), [i2,j2] = to.split('_').map(Number);
+    [tt[i1][j1], tt[i2][j2]] = [tt[i2][j2], tt[i1][j1]];
+    const c1 = g.querySelector('.cell[data-k="'+k+'"]'), c2 = g.querySelector('.cell[data-k="'+to+'"]');
+    const n1 = chipEl(tt[i1][j1]), n2 = chipEl(tt[i2][j2]); n1.dataset.k = k; n2.dataset.k = to; n1.classList.add('in'); n2.classList.add('in');
+    c1.replaceChildren(n1); c2.replaceChildren(n2);
+    if (s==='warnd'){ n2.style.boxShadow = '0 0 0 2.5px var(--bad)'; say('اتنقلت، وفيه تعارض لازم يتحل. في البرنامج بيظهر في قايمة التنبيهات.','warn'); }
+    else say('تم النقل: ' + A[0] + ' و' + B[0] + ' بدّلوا مكانهم من غير أي تعارض.','ok');
+  }
+  addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  document.getElementById('reset').onclick = () => { build(); say('امسك أي حصة واسحبها.'); };
+  build();
+})();
+
+/* ---------- real screenshots tabs ---------- */
+(function(){
+  const S = [
+    ['dash','لوحة القيادة في جدولي برو','لوحة القيادة: الحصة الحالية في كل فصل، والمعلمين الفاضيين دلوقتي، وجودة الجدول، ونصاب كل معلم.'],
+    ['class','جدول فصل في جدولي برو','جدول الفصل بمواعيد الحصص الحقيقية. جودة الجدول 99 من 100، و436 حصة في أماكنها، وصفر تعارضات.'],
+    ['master','الجدول العام للفصول في جدولي برو','الجدول العام: كل الفصول في شاشة واحدة، وتقدر تسحب أي حصة لمكان تاني في نفس صف الفصل.'],
+    ['teacher','جدول معلم في جدولي برو','جدول المعلم: حصصه في كل الفصول، وتقدر تحرّكها بالسحب وتشوف فراغاته على طول.'],
+    ['dark','الوضع الليلي في جدولي برو','الوضع الليلي: مريح للعين في الشغل الطويل، وبيتغير بضغطة.']
+  ];
+  const img = document.getElementById('shot'), cap = document.getElementById('scap');
+  const tabs = document.querySelectorAll('.stabs button');
+  S.forEach(s => { const p = new Image(); p.src = 'img/' + s[0] + '.jpg'; });
+  function show(i){
+    tabs.forEach((b,j) => b.setAttribute('aria-selected', i===j ? 'true' : 'false'));
+    img.style.opacity = .35;
+    setTimeout(() => { img.src = 'img/' + S[i][0] + '.jpg'; img.alt = S[i][1]; cap.textContent = S[i][2]; img.style.opacity = 1; }, RM ? 0 : 150);
+  }
+  tabs.forEach((b,i) => b.addEventListener('click', () => show(i)));
+  cap.textContent = S[0][2];
+})();
+
+/* ---------- reveal on scroll ---------- */
+(function(){
+  const els = document.querySelectorAll('.rv');
+  if (RM || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('on')); return; }
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting){ x.target.classList.add('on'); io.unobserve(x.target); } }), {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  els.forEach((e,i) => { e.style.transitionDelay = (i%4)*70 + 'ms'; io.observe(e); });
+})();
+</script>
+</body>
+</html>
